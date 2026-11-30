@@ -89,13 +89,16 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 })();
 
-// MeclabsAI chat widget. Its iframe downloads about 19.5 MB, roughly 35 times
-// the page itself, so it loads after the visitor's first interaction (scroll,
-// tap, mouse move, key) or 5 seconds after the page has finished loading,
-// whichever comes first. Pages that should not carry the widget simply don't
-// load main.js (privacy, terms, assessment, qr).
+// GoHighLevel chat widget ("SBV Website Chat", in the SBV sub-account). It
+// replaces the MeclabsAI widget. It loads after the visitor's first interaction
+// (scroll, tap, mouse move, key) or 5 seconds after the page has finished
+// loading, whichever comes first, so it never competes with the page itself.
+// Pages that should not carry the widget simply don't load main.js (privacy,
+// terms, assessment, qr).
 (() => {
-  const src = 'https://meclabsai.com/embed/chat.js?appId=au2pzSqFSbYBqi0KMkzJfI3F';
+  const src = 'https://widgets.leadconnectorhq.com/loader.js';
+  const resources = 'https://widgets.leadconnectorhq.com/chat-widget/loader.js';
+  const widgetId = '6b0dc9ab99b17dec219b0d03';
   const events = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
   const opts = { passive: true };
   let loaded = false;
@@ -106,6 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const s = document.createElement('script');
     s.src = src;
     s.async = true;
+    s.setAttribute('data-resources-url', resources);
+    s.setAttribute('data-widget-id', widgetId);
     document.body.appendChild(s);
   };
   events.forEach(e => window.addEventListener(e, load, opts));
